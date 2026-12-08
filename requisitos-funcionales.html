@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Requisitos funcionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="docs-nav" aria-label="Documentos"><div class="scroll">
+  <a href="index.html">Inicio</a>
+  <a href="vision.html">Visión y estrategia</a>
+  <a href="requisitos-funcionales.html" aria-current="page">Requisitos funcionales</a>
+  <a href="requisitos-no-funcionales.html">Requisitos no funcionales</a>
+  <a href="decisiones.html">Decisiones</a>
+  <a href="arquitectura.html">Arquitectura</a>
+  <a href="hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="ideas.html">Ideas</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="kicker">Requisitos funcionales · primera beta jugable</p>
+  <h1>Lo que el juego debe hacer en la primera beta</h1>
+  <p class="lead">Cada requisito tiene un identificador fijo para citarlo en tareas y commits. La prioridad sigue MoSCoW: Debe, Debería, Podría y Después.</p>
+</div></header>
+
+<main>
+<p class="legend"><span><b>Debe</b>: sin esto no hay beta</span><span><b>Debería</b>: importante, entra si hay tiempo</span><span><b>Podría</b>: suma, pero se puede posponer</span><span><b>Después</b>: fuera de la primera beta</span></p>
+
+<h2>Salas y partida</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>ID</th><th>Requisito</th><th>Prioridad</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RF-01</td><td>Un jugador crea una sala y recibe un código de 4 letras; el juego arranca su propio servidor si no hay uno.</td><td>Debe</td><td><span class="tag hecho">Ya existe</span></td></tr>
+    <tr><td class="id">RF-02</td><td>Otros jugadores se unen con el código y la dirección del anfitrión.</td><td>Debe</td><td><span class="tag hecho">Ya existe</span></td></tr>
+    <tr><td class="id">RF-03</td><td>Lobby con la lista de jugadores; solo el anfitrión inicia la partida.</td><td>Debe</td><td><span class="tag hecho">Ya existe</span></td></tr>
+    <tr><td class="id">RF-04</td><td>La partida termina por tiempo o al llegar a un límite de eliminaciones, y muestra la clasificación y al ganador.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-05</td><td>El anfitrión vuelve al lobby para jugar otra partida sin que nadie salga de la sala.</td><td>Debe</td><td><span class="tag hecho">Ya existe</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Movimiento y combate</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>ID</th><th>Requisito</th><th>Prioridad</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RF-06</td><td>El jugador se mueve con WASD en relación con la pantalla; las coberturas y paredes bloquean el paso.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-07</td><td>El personaje mira siempre hacia el cursor del mouse, que se proyecta sobre el suelo del mapa.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-08</td><td>Clic izquierdo dispara en la dirección del cursor, con la cadencia del arma; mantenerlo dispara de forma continua en armas automáticas.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-09</td><td>Las balas son visibles, viajan por el mapa y se detienen al chocar con coberturas o jugadores.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-10</td><td>Cada jugador tiene vida; al llegar a cero muere, se cuenta la eliminación y reaparece en 3 segundos en un punto alejado de los rivales.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-11</td><td>Munición por cargador y recarga con R.</td><td>Debería</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-12</td><td>Esquiva con Espacio: un impulso corto con tiempo de espera (heredado de la embestida del prototipo).</td><td>Debería</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-13</td><td>Al menos dos armas con comportamiento distinto (por ejemplo, pistola y escopeta).</td><td>Debería</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-14</td><td>Objetos en el mapa: botiquín y munición, que reaparecen al cabo de un tiempo.</td><td>Podría</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-15</td><td>Modificadores de ronda (por ejemplo, apagón o balas que rebotan), anunciados antes de empezar.</td><td>Podría</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-16</td><td>Modo por equipos.</td><td>Después</td><td><span class="tag abierto">Pendiente</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Cámara, interfaz y respuesta</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>ID</th><th>Requisito</th><th>Prioridad</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RF-17</td><td>Cámara isométrica que sigue a tu jugador, con un ligero desplazamiento hacia donde apuntas.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-18</td><td>Mira en pantalla en lugar del cursor del sistema.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-19</td><td>Indicadores de impacto: destello en el objetivo, número de daño, sonido, y temblor de cámara al recibir daño.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-20</td><td>Interfaz en partida: vida, munición, tiempo restante y marcador.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-21</td><td>Aviso de quién te eliminó y lista de eliminaciones recientes.</td><td>Debería</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-22</td><td>Opciones: volumen de música y efectos, pantalla completa.</td><td>Debería</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-23</td><td>Indicador de la dirección de la que llega el daño.</td><td>Podría</td><td><span class="tag abierto">Pendiente</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Contenido</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>ID</th><th>Requisito</th><th>Prioridad</th><th>Estado</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RF-24</td><td>Un mapa jugable para 2 a 8 jugadores, con coberturas, pasillos y zonas abiertas.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-25</td><td>Personajes provisionales distinguibles por color hasta que lleguen los del equipo.</td><td>Debe</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-26</td><td>Los personajes del equipo se pueden integrar sin cambiar la lógica del juego (ver <a href="decisiones.html#d-11">D-11</a>).</td><td>Después</td><td><span class="tag abierto">Pendiente</span></td></tr>
+    <tr><td class="id">RF-27</td><td>Selección de personaje en el lobby.</td><td>Después</td><td><span class="tag abierto">Pendiente</span></td></tr>
+  </tbody>
+</table></div>
+</main>
+
+<footer>Shooter isométrico · documentación del proyecto · actualizada el 8 de diciembre de 2026</footer>
+</body>
+</html>

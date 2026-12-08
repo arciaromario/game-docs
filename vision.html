@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visión y estrategia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="docs-nav" aria-label="Documentos"><div class="scroll">
+  <a href="index.html">Inicio</a>
+  <a href="vision.html" aria-current="page">Visión y estrategia</a>
+  <a href="requisitos-funcionales.html">Requisitos funcionales</a>
+  <a href="requisitos-no-funcionales.html">Requisitos no funcionales</a>
+  <a href="decisiones.html">Decisiones</a>
+  <a href="arquitectura.html">Arquitectura</a>
+  <a href="hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="ideas.html">Ideas</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="kicker">Visión y estrategia base</p>
+  <h1>Un shooter de partidas cortas entre amigos, donde disparar se siente bien</h1>
+  <p class="lead">Qué juego hacemos, para quién y con qué criterios vamos a decir que sí o que no a cada idea. Lo marcado como propuesta está esperando el visto bueno del equipo.</p>
+</div></header>
+
+<main>
+<div class="callout"><p><b>En una frase (propuesta):</b> shooter isométrico multijugador en el que de 2 a 8 amigos entran a una sala con un código y se enfrentan en partidas de 5 a 8 minutos, moviéndose con el teclado y apuntando con el mouse.</p></div>
+
+<h2>De dónde venimos</h2>
+<p>El primer prototipo, «Pánico en la Bodega», era un juego de fiesta: recoger cajas, llevarlas a tu camión y robar las de los demás. Nos dejó una base que funciona y está probada: salas con código, lobby, servidor autoritativo que el propio juego arranca, sonido y pruebas automáticas con bots. Cambiamos el género a shooter isométrico, pero esa base se reutiliza (ver <a href="arquitectura.html">Arquitectura</a>).</p>
+
+<h2>Para quién</h2>
+<ul>
+  <li><b>Grupo de amigos</b> que quieren jugar juntos una noche, en PC, sin cuentas ni configuración: uno crea la sala y los demás escriben el código.</li>
+  <li>Jugadores que conocen los shooters con vista desde arriba y esperan controles precisos de teclado y mouse.</li>
+  <li>No es un juego competitivo con clasificaciones ni partidas largas; es para pasar el rato y reírse.</li>
+</ul>
+
+<h2>Pilares <span class="tag propuesta">Propuesta</span></h2>
+<p>Cada idea nueva se mide contra estos cuatro pilares. Si no ayuda a ninguno, no entra.</p>
+<div class="grid">
+  <div class="card"><h3>Disparar se siente bien</h3><p>Respuesta inmediata al clic: fogonazo, retroceso, impacto visible, sonido contundente y temblor de cámara. El personaje gira hacia el cursor sin esperar al servidor.</p></div>
+  <div class="card"><h3>Entrar y jugar en un minuto</h3><p>Crear sala, compartir código, empezar. Partidas de 5 a 8 minutos y reaparición rápida tras morir.</p></div>
+  <div class="card"><h3>Se lee de un vistazo</h3><p>Cámara isométrica clara, siluetas y colores de jugador distintos, balas visibles y coberturas que se distinguen del suelo.</p></div>
+  <div class="card"><h3>Caos con reglas</h3><p>Del prototipo heredamos los modificadores de ronda (hielo, apagón…). Sorprenden, pero las reglas se explican en un cartel antes de cada ronda.</p></div>
+</div>
+
+<h2>Bucle de juego</h2>
+<p>Lo que el jugador hace una y otra vez, segundo a segundo y partida a partida:</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Escala</th><th>El jugador…</th></tr></thead>
+  <tbody>
+    <tr><td>Segundos</td><td>Se mueve, apunta con el mouse, dispara, esquiva y busca cobertura.</td></tr>
+    <tr><td>Minuto</td><td>Elimina rivales o muere, reaparece a los pocos segundos y recoge vida o munición.</td></tr>
+    <tr><td>Partida</td><td>Suma eliminaciones hasta que se acaba el tiempo o alguien llega al límite de puntos; se muestra el ganador.</td></tr>
+    <tr><td>Noche</td><td>El anfitrión vuelve al lobby y se juega otra partida, quizá con otro mapa o modificador.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="modo">Modo de juego inicial <span class="tag abierto">Abierto</span></h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Opción</th><th>A favor</th><th>En contra</th></tr></thead>
+  <tbody>
+    <tr><td><b>Todos contra todos</b> (recomendado para empezar)</td><td>El más simple de construir y probar; sirve con 2 jugadores.</td><td>Con muchos jugadores puede ser caótico.</td></tr>
+    <tr><td>Por equipos</td><td>Más táctico, se juega en grupo.</td><td>Necesita equipos, fuego amigo y equilibrio; mejor como segundo modo.</td></tr>
+    <tr><td>Cooperativo contra oleadas</td><td>Ideal para amigos que no quieren competir.</td><td>Hay que hacer enemigos con IA: más trabajo antes de poder jugar.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Controles <span class="tag decidido">Decidido</span></h2>
+<div class="scroll"><table>
+  <thead><tr><th>Acción</th><th>Control</th></tr></thead>
+  <tbody>
+    <tr><td>Moverse</td><td>W A S D, en relación con la pantalla (W siempre es «arriba»)</td></tr>
+    <tr><td>Apuntar</td><td>Mouse: el personaje mira al cursor</td></tr>
+    <tr><td>Disparar</td><td>Clic izquierdo (mantener para armas automáticas)</td></tr>
+    <tr><td>Recargar · esquivar · interactuar</td><td>R · Espacio · E <span class="tag propuesta">Propuesta</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2>Qué no vamos a hacer (por ahora)</h2>
+<ul>
+  <li>Versión web o para móviles.</li>
+  <li>Cuentas, clasificaciones, emparejamiento automático o servidores en la nube propios.</li>
+  <li>Historia o campaña para un jugador.</li>
+  <li>Personajes definitivos: el equipo los aportará más adelante; hasta entonces usamos figuras provisionales.</li>
+</ul>
+</main>
+
+<footer>Shooter isométrico · documentación del proyecto · actualizada el 8 de diciembre de 2026</footer>
+</body>
+</html>

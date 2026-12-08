@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plan base del shooter</title>
+<meta name="claude:search" content="Documentación de planificación de un shooter isométrico multijugador hecho en Godot: visión, requisitos funcionales y no funcionales, decisiones, arquitectura, hoja de ruta e ideas. Se navega como un pequeño sitio de documentos con una escena isométrica de portada, al estilo de un documento de diseño de juego (GDD).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="docs-nav" aria-label="Documentos"><div class="scroll">
+  <a href="index.html" aria-current="page">Inicio</a>
+  <a href="vision.html">Visión y estrategia</a>
+  <a href="requisitos-funcionales.html">Requisitos funcionales</a>
+  <a href="requisitos-no-funcionales.html">Requisitos no funcionales</a>
+  <a href="decisiones.html">Decisiones</a>
+  <a href="arquitectura.html">Arquitectura</a>
+  <a href="hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="ideas.html">Ideas</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="kicker">Documentación del proyecto · actualizada el 8 de diciembre de 2026</p>
+  <h1>Shooter isométrico multijugador: plan base</h1>
+  <p class="lead">Pasamos del prototipo «Pánico en la Bodega» a un shooter isométrico para jugar con amigos, con teclado para moverse y mouse para apuntar y disparar. Aquí está lo decidido, lo que proponemos y lo que falta decidir como equipo.</p>
+</div></header>
+
+<main>
+  <div class="fig" id="scene" role="img" aria-label="Escena isométrica: el jugador apunta con el mouse a un rival detrás de unas cajas de cobertura y dispara"></div>
+
+  <h2>Dónde estamos</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Tema</th><th>Estado</th><th>Resumen</th></tr></thead>
+    <tbody>
+      <tr><td>Motor</td><td><span class="tag decidido">Decidido</span></td><td>Godot 4.7, edición .NET.</td></tr>
+      <tr><td>Plataforma</td><td><span class="tag decidido">Decidido</span></td><td>PC de escritorio (Linux y Windows). Sin versión web.</td></tr>
+      <tr><td>Género y controles</td><td><span class="tag decidido">Decidido</span></td><td>Shooter isométrico. Teclado para moverse, mouse para apuntar y disparar.</td></tr>
+      <tr><td>Documentación</td><td><span class="tag decidido">Decidido</span></td><td>Archivos HTML en <code>docs/</code> dentro del repositorio.</td></tr>
+      <tr><td>Vista</td><td><span class="tag propuesta">Propuesta</span></td><td>3D con cámara ortográfica en ángulo isométrico.</td></tr>
+      <tr><td>Red</td><td><span class="tag propuesta">Propuesta</span></td><td>Reutilizar el servidor autoritativo y las salas con código; cambiar WebSocket por ENet.</td></tr>
+      <tr><td>Primer paso</td><td><span class="tag propuesta">Propuesta</span></td><td>Prototipo de control sin red: moverse, apuntar y disparar a dianas hasta que se sienta bien.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="legend"><span><span class="tag decidido">Decidido</span> acordado, se construye así</span><span><span class="tag propuesta">Propuesta</span> recomendación, falta el visto bueno</span><span><span class="tag abierto">Abierto</span> hay que discutirlo</span></p>
+
+  <h2>Lo que el equipo tiene que decidir</h2>
+  <ul>
+    <li><a href="decisiones.html#d-05">Vista en 3D ortográfica o 2D isométrico con sprites</a>. Cambia cómo se hacen los personajes.</li>
+    <li><a href="decisiones.html#d-06">GDScript o C#</a> para el código del juego.</li>
+    <li><a href="decisiones.html#d-10">Ambientación y nombre</a>: ¿seguimos en la bodega o cambiamos de mundo?</li>
+    <li><a href="vision.html#modo">Modo de juego inicial</a>: todos contra todos, por equipos o cooperativo.</li>
+    <li><a href="requisitos-no-funcionales.html#rnf-03">Cuántos jugadores por partida</a>.</li>
+    <li><a href="decisiones.html#d-11">Formato de los personajes</a> que va a aportar el equipo (modelos 3D o sprites).</li>
+  </ul>
+
+  <h2>Documentos</h2>
+  <div class="grid">
+    <a class="card" href="vision.html"><h3>Visión y estrategia</h3><p>Qué juego hacemos, para quién, sus pilares y el bucle de juego.</p></a>
+    <a class="card" href="requisitos-funcionales.html"><h3>Requisitos funcionales</h3><p>Lo que el juego debe hacer, con identificador y prioridad.</p></a>
+    <a class="card" href="requisitos-no-funcionales.html"><h3>Requisitos no funcionales</h3><p>Rendimiento, red, plataformas, calidad y pruebas.</p></a>
+    <a class="card" href="decisiones.html"><h3>Decisiones</h3><p>Registro de decisiones con contexto, opciones y estado.</p></a>
+    <a class="card" href="arquitectura.html"><h3>Arquitectura</h3><p>Cómo se reparte el trabajo entre cliente y servidor, y qué reutilizamos.</p></a>
+    <a class="card" href="hoja-de-ruta.html"><h3>Hoja de ruta</h3><p>Fases pequeñas, cada una con su criterio para darla por terminada.</p></a>
+    <a class="card" href="ideas.html"><h3>Ideas</h3><p>Modos, armas, mapas y modificadores por evaluar.</p></a>
+  </div>
+
+  <h2>Cómo mantener estos documentos</h2>
+  <ul>
+    <li>Cada decisión vive en <a href="decisiones.html">Decisiones</a> con su estado. Al cambiar de opinión, se agrega una decisión nueva que reemplaza a la anterior; no se borra la historia.</li>
+    <li>Los identificadores (<code>RF-07</code>, <code>RNF-03</code>, <code>D-05</code>) no se reutilizan; se citan en tareas y commits.</li>
+    <li>Las ideas pasan a requisitos solo cuando el equipo las aprueba.</li>
+  </ul>
+</main>
+
+<footer>Proyecto en <code>~/dev/projects/game</code> · estos archivos están en <code>docs/</code>.</footer>
+
+<script>
+{
+  const box = document.getElementById('scene');
+  const css = getComputedStyle(document.documentElement);
+  const N = 9, VW = 640, VH = 380;
+  const covers = [[2,3,1],[3,3,1],[4,6,1.4],[5,6,0.7],[6,1,1]];
+  const P = [1.6, 7.0], E = [7.3, 3.4];
+
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    const k = Math.min(W / VW, H / VH);
+    const ox = (W - VW * k) / 2, oy = (H - VH * k) / 2;
+    const iso = (x, y, z = 0) => [ox + (320 + (x - y) * 32) * k, oy + (50 + (x + y) * 16 - z * 32) * k];
+    const pt = a => a.map(v => v.toFixed(1)).join(',');
+    const poly = (pts, cls) => `<polygon points="${pts.map(pt).join(' ')}" class="${cls}"/>`;
+    let s = `<style>
+      .g{stroke:var(--line);stroke-width:1;fill:none}.floor{fill:var(--paper)}
+      .top{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.l{fill:var(--line);stroke:var(--ink);stroke-width:1.5}.r{fill:var(--soft);opacity:.55;stroke:var(--ink);stroke-width:1.5}
+      .aim{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 6}.shot{stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+      .lbl{font:600 13px Inter,system-ui,sans-serif;fill:var(--ink)}.lead{stroke:var(--soft);stroke-width:1}
+    </style>`;
+    s += poly([iso(0,0),iso(N,0),iso(N,N),iso(0,N)], 'floor');
+    for (let i = 0; i <= N; i++) s += `<line class="g" x1="${iso(i,0)[0]}" y1="${iso(i,0)[1]}" x2="${iso(i,N)[0]}" y2="${iso(i,N)[1]}"/><line class="g" x1="${iso(0,i)[0]}" y1="${iso(0,i)[1]}" x2="${iso(N,i)[0]}" y2="${iso(N,i)[1]}"/>`;
+
+    const actor = (x, y, fill, stroke) => {
+      const [bx, by] = iso(x, y), r = 11 * k, h = 30 * k;
+      return `<ellipse cx="${bx + 3*k}" cy="${by + 2*k}" rx="${r*1.2}" ry="${r*0.6}" fill="#000" opacity=".18"/>` +
+        `<rect x="${bx - r}" y="${by - h}" width="${2*r}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+    };
+    const items = covers.map(c => ({ d: c[0] + c[1], svg: (() => {
+      const [x, y, h] = c;
+      return poly([iso(x,y+1,0),iso(x+1,y+1,0),iso(x+1,y+1,h),iso(x,y+1,h)], 'l') +
+             poly([iso(x+1,y,0),iso(x+1,y+1,0),iso(x+1,y+1,h),iso(x+1,y,h)], 'r') +
+             poly([iso(x,y,h),iso(x+1,y,h),iso(x+1,y+1,h),iso(x,y+1,h)], 'top');
+    })() }));
+    items.push({ d: P[0] + P[1], svg: actor(P[0], P[1], 'var(--ink)', 'var(--ink)') });
+    items.push({ d: E[0] + E[1], svg: actor(E[0], E[1], 'var(--bg)', 'var(--soft)') });
+
+    const a = iso(P[0], P[1], 0.6), b = iso(E[0], E[1], 0.6);
+    const lerp = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    s += `<line class="aim" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+    items.sort((p, q) => p.d - q.d).forEach(i => s += i.svg);
+    const [s1, s2] = [lerp(0.16), lerp(0.24)];
+    s += `<line class="shot" x1="${s1[0]}" y1="${s1[1]}" x2="${s2[0]}" y2="${s2[1]}"/>`;
+    const m = lerp(0.07);
+    s += `<circle class="flash" cx="${m[0]}" cy="${m[1]}" r="${9*k}" fill="var(--accent)"/>`;
+    const [cx, cy] = iso(E[0], E[1], 0.6), cr = 16 * k;
+    s += `<circle cx="${cx}" cy="${cy}" r="${cr}" fill="none" stroke="var(--accent)" stroke-width="2"/>` +
+         [[0,-1],[0,1],[-1,0],[1,0]].map(([dx,dy]) => `<line x1="${cx+dx*cr*0.6}" y1="${cy+dy*cr*0.6}" x2="${cx+dx*cr*1.5}" y2="${cy+dy*cr*1.5}" stroke="var(--accent)" stroke-width="2"/>`).join('');
+
+    if (W >= 520) {
+      const label = (x, y, lx, ly, text, anchor = 'start') =>
+        `<line class="lead" x1="${x}" y1="${y}" x2="${lx}" y2="${ly}"/><text class="lbl" x="${lx + (anchor === 'end' ? -4 : 4)}" y="${ly + 4}" text-anchor="${anchor}">${text}</text>`;
+      // etiquetas en las zonas vacías fuera del rombo del suelo
+      const left = iso(0, N), top = iso(0, 0), bottom = iso(N, N);
+      const pp = iso(P[0], P[1], 0.1);
+      s += label(pp[0], pp[1] + 6*k, left[0] + 40*k, left[1] + 84*k, 'Tú: te mueves con WASD');
+      s += label(cx + cr*0.8, cy - cr*1.2, cx + 50*k, top[1] + 10*k, 'Cursor: apuntas y disparas con el mouse');
+      const cv = iso(5.5, 7, 0.3);
+      s += label(cv[0], cv[1], bottom[0] + 34*k, bottom[1] + 6*k, 'Cobertura: bloquea balas');
+    }
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  };
+  const sceneObserver = new ResizeObserver(draw);
+  sceneObserver.observe(box);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Requisitos no funcionales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="docs-nav" aria-label="Documentos"><div class="scroll">
+  <a href="index.html">Inicio</a>
+  <a href="vision.html">Visión y estrategia</a>
+  <a href="requisitos-funcionales.html">Requisitos funcionales</a>
+  <a href="requisitos-no-funcionales.html" aria-current="page">Requisitos no funcionales</a>
+  <a href="decisiones.html">Decisiones</a>
+  <a href="arquitectura.html">Arquitectura</a>
+  <a href="hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="ideas.html">Ideas</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="kicker">Requisitos no funcionales</p>
+  <h1>Cómo tiene que comportarse: rendimiento, red y calidad</h1>
+  <p class="lead">Los números son objetivos iniciales para la primera beta. Se revisan cuando tengamos el prototipo y podamos medir.</p>
+</div></header>
+
+<main>
+<h2>Rendimiento y plataforma</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>ID</th><th>Requisito</th><th>Cómo se comprueba</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RNF-01</td><td>60 FPS estables a 1080p en un PC de gama media, con 8 jugadores en pantalla.</td><td>Monitor de rendimiento de Godot durante una partida de prueba.</td></tr>
+    <tr><td class="id">RNF-02</td><td>Se exporta como ejecutable para Linux y Windows; no requiere instalar nada más para jugar.</td><td>Exportar y abrir en una máquina limpia de cada sistema.</td></tr>
+    <tr id="rnf-03"><td class="id">RNF-03</td><td>De 2 a 8 jugadores por sala. <span class="tag abierto">Abierto</span> ¿8 es el número correcto?</td><td>Prueba con bots: 8 conectados sin caídas de rendimiento.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Red</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>ID</th><th>Requisito</th><th>Cómo se comprueba</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RNF-04</td><td>El servidor es la autoridad: decide posiciones, impactos y vida. Un cliente modificado no puede darse vida ni teletransportarse.</td><td>Revisión de código: el cliente solo envía intenciones (teclas, ángulo, disparo).</td></tr>
+    <tr><td class="id">RNF-05</td><td>Simulación del servidor a 30 Hz o más; estado enviado a los clientes al menos 20 veces por segundo.</td><td>Registro de ticks del servidor.</td></tr>
+    <tr><td class="id">RNF-06</td><td>El movimiento y el giro propios responden al instante (predicción en el cliente), aunque haya latencia.</td><td>Jugar con 100 ms de retraso simulado: el control no debe sentirse pesado.</td></tr>
+    <tr><td class="id">RNF-07</td><td>Jugable con hasta 100 ms de latencia; en red local, sin diferencias apreciables.</td><td>Pruebas con retraso simulado y en wifi doméstica.</td></tr>
+    <tr><td class="id">RNF-08</td><td>Si un jugador se desconecta, la partida sigue para los demás; si el anfitrión se va, se avisa claramente.</td><td>Prueba manual y con bots.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Calidad y forma de trabajo</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>ID</th><th>Requisito</th><th>Cómo se comprueba</th></tr></thead>
+  <tbody>
+    <tr><td class="id">RNF-09</td><td>Cada cambio pasa la prueba automática: servidor y bots juegan una partida sin errores.</td><td><code>tools/smoke_test.sh</code> antes de cada commit.</td></tr>
+    <tr><td class="id">RNF-10</td><td>Los recursos visuales y de sonido se pueden reemplazar sin tocar la lógica (personajes, armas, mapas).</td><td>Cambiar un modelo o sonido no requiere editar scripts de juego.</td></tr>
+    <tr><td class="id">RNF-11</td><td>Todo el arte y el sonido son originales o tienen licencia que permite su uso; se anota el origen de cada recurso.</td><td>Archivo de créditos en el repositorio.</td></tr>
+    <tr><td class="id">RNF-12</td><td>Textos del juego en español, preparados para traducirse más adelante.</td><td>Los textos no quedan escritos a mano dentro de la lógica.</td></tr>
+    <tr><td class="id">RNF-13</td><td>Las decisiones se registran en <a href="decisiones.html">Decisiones</a> antes de construir.</td><td>Revisión en cada reunión de equipo.</td></tr>
+  </tbody>
+</table></div>
+</main>
+
+<footer>Shooter isométrico · documentación del proyecto · actualizada el 8 de diciembre de 2026</footer>
+</body>
+</html>

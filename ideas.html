@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="docs-nav" aria-label="Documentos"><div class="scroll">
+  <a href="index.html">Inicio</a>
+  <a href="vision.html">Visión y estrategia</a>
+  <a href="requisitos-funcionales.html">Requisitos funcionales</a>
+  <a href="requisitos-no-funcionales.html">Requisitos no funcionales</a>
+  <a href="decisiones.html">Decisiones</a>
+  <a href="arquitectura.html">Arquitectura</a>
+  <a href="hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="ideas.html" aria-current="page">Ideas</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="kicker">Banco de ideas</p>
+  <h1>Ideas por evaluar, todavía sin compromiso</h1>
+  <p class="lead">Aquí va todo lo que se nos ocurra. Una idea pasa a requisito solo cuando el equipo la aprueba y encaja con al menos uno de los pilares.</p>
+</div></header>
+
+<main>
+<h2>Modos de juego</h2>
+<div class="grid">
+  <div class="card"><h3>Todos contra todos</h3><p>Gana quien más elimine en el tiempo. Candidato a primer modo.</p></div>
+  <div class="card"><h3>Equipos</h3><p>Dos equipos con colores; puntos compartidos.</p></div>
+  <div class="card"><h3>Rey de la colina</h3><p>Sumas puntos mientras estás en una zona que se mueve por el mapa.</p></div>
+  <div class="card"><h3>Oleadas cooperativas</h3><p>Todos contra enemigos controlados por la máquina, cada vez más difíciles.</p></div>
+  <div class="card"><h3>Atrapa la caja</h3><p>Guiño al prototipo: una caja dorada aparece en el mapa; quien la lleve a su zona puntúa, pero va más lento y no puede disparar.</p></div>
+</div>
+
+<h2>Armas</h2>
+<div class="grid">
+  <div class="card"><h3>Pistola</h3><p>Arma inicial, precisa y con munición infinita en reserva.</p></div>
+  <div class="card"><h3>Escopeta</h3><p>Varias balas en abanico; letal de cerca.</p></div>
+  <div class="card"><h3>Subfusil</h3><p>Automática, cadencia alta, poco daño por bala.</p></div>
+  <div class="card"><h3>Rifle</h3><p>Lento y potente; la cámara se aleja un poco al apuntar.</p></div>
+  <div class="card"><h3>Granada</h3><p>Se lanza hacia el cursor y explota tras un tiempo; rompe cobertura ligera.</p></div>
+</div>
+
+<h2>Modificadores de ronda (heredados y nuevos)</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Modificador</th><th>Qué cambia</th><th>Origen</th></tr></thead>
+  <tbody>
+    <tr><td>Apagón</td><td>Solo ves lo que alumbra tu linterna, que apunta hacia el cursor.</td><td>Prototipo</td></tr>
+    <tr><td>Piso de hielo</td><td>Todos resbalan; las esquivas te llevan lejos.</td><td>Prototipo</td></tr>
+    <tr><td>Balas que rebotan</td><td>Las balas rebotan una vez en las paredes.</td><td>Nueva</td></tr>
+    <tr><td>Munición infinita</td><td>Sin recarga.</td><td>Nueva</td></tr>
+    <tr><td>Cabezones</td><td>Personajes más grandes y fáciles de acertar.</td><td>Nueva</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="ambientacion">Ambientación (D-10)</h2>
+<div class="grid">
+  <div class="card"><h3>La bodega</h3><p>Reutiliza lo hecho: estanterías como cobertura, camiones, montacargas. Tono caricaturesco.</p></div>
+  <div class="card"><h3>Azotea de noche</h3><p>Luces de neón y lluvia; encaja con el modificador de apagón.</p></div>
+  <div class="card"><h3>Laboratorio</h3><p>Pasillos estrechos, cristales que se rompen, puertas automáticas.</p></div>
+</div>
+
+<h2>Mecánicas sueltas</h2>
+<ul>
+  <li>Coberturas que se rompen al recibir suficientes disparos.</li>
+  <li>Barriles que explotan.</li>
+  <li>Repetición de la última eliminación al final de la partida.</li>
+  <li>Soporte de mando (ya existe en el prototipo): apuntar con el stick derecho.</li>
+</ul>
+</main>
+
+<footer>Shooter isométrico · documentación del proyecto · actualizada el 8 de diciembre de 2026</footer>
+</body>
+</html>

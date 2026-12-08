@@ -1,0 +1,91 @@
+/* VOICE: documento de trabajo de un estudio de juegos; decisión primero, texto tranquilo, cero relleno
+   IDEA: plano de diseño de niveles sobre papel cuadriculado isométrico
+   PICTURE: escena isométrica (rejilla, coberturas, jugador apuntando con el mouse, trayectoria de bala)
+   COLOUR+TYPE: papel blanco con rejilla iso tenue, tinta grafito, acento rojo fogonazo; Chakra Petch + Inter
+   LAYOUT: barra de documentos arriba, cabecera sobre rejilla, columna de lectura, tablas a ancho completo */
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#14161b);
+  --paper:light-dark(#f4f5f7,#1b1e25);
+  --ink:light-dark(#1b1d22,#ecebe6);
+  --soft:light-dark(#5b606b,#a3a7b0);
+  --line:light-dark(#dcdfe5,#2c3039);
+  --grid:light-dark(rgba(27,29,34,.07),rgba(236,235,230,.06));
+  --accent:light-dark(#e8401f,#ff5a3a);
+  --accent-soft:light-dark(#fde6e0,#3a1d17);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{font-family:"Chakra Petch","Inter",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:26px;font-weight:600;margin-top:48px;margin-bottom:12px}
+h3{font-size:19px;font-weight:600;margin-top:28px;margin-bottom:6px}
+p,li{max-width:70ch}
+code{font:14px/1.4 ui-monospace,monospace;background:var(--paper);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+
+/* ---- barra de documentos ---- */
+.docs-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.docs-nav .scroll{display:flex;gap:4px;padding:10px max(5vw,16px);overflow-x:auto}
+.docs-nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.docs-nav a:hover{color:var(--ink);background:var(--paper)}
+.docs-nav a[aria-current=page]{color:var(--ink);background:var(--paper);box-shadow:inset 0 -3px 0 var(--accent)}
+.docs-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:900px){.docs-nav{position:static}}
+
+/* ---- cabecera sobre papel isométrico ---- */
+.head{padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(24px,4vw,44px);border-bottom:1px solid var(--line);
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(30deg,var(--grid) 0 1px,transparent 1px 26px),repeating-linear-gradient(150deg,var(--grid) 0 1px,transparent 1px 26px)}
+.head .wrap{max-width:1040px;margin:0 auto}
+.kicker{font-size:14px;color:var(--soft);margin:0 0 10px}
+.lead{font-size:18px;color:var(--soft);margin:14px 0 0;max-width:62ch}
+
+main{max-width:1040px;box-sizing:content-box;margin:0 auto;padding:8px max(5vw,16px) 72px}
+#scene{min-height:0;height:clamp(230px,44vw,440px);margin-top:20px}
+
+/* ---- estados de decisiones y requisitos ---- */
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1.5px solid currentColor}
+.tag.decidido{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag.propuesta{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+.tag.abierto{color:var(--soft);border-style:dashed}
+.tag.hecho{color:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;color:var(--soft);margin:18px 0 0}
+
+/* ---- tablas ---- */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.id{font:600 13px/1.6 ui-monospace,monospace;white-space:nowrap;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+
+/* ---- bloques ---- */
+.decision{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;background:var(--bg)}
+.decision header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.decision h3{margin:0}
+.decision dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:12px 0 0}
+.decision dt{color:var(--soft);font-size:14px}
+.decision dd{margin:0}
+@media(max-width:600px){.decision dl{grid-template-columns:minmax(0,1fr)}.decision dt{margin-top:6px}}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:20px 0}
+.callout p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.card h3{margin-top:0}
+.card p{margin:6px 0 0;color:var(--soft)}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.phase{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.phase .when{font-family:"Chakra Petch",system-ui,sans-serif;font-size:15px;color:var(--soft)}
+.phase .when b{display:block;font-size:30px;color:var(--ink);line-height:1}
+.phase h3{margin-top:0}
+.phase .exit{font-size:15px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){.phase{grid-template-columns:minmax(0,1fr);gap:6px}}
+footer{max-width:1040px;box-sizing:content-box;margin:0 auto;padding:24px max(5vw,16px) 48px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.flash{animation:flash 1.6s ease-in-out infinite}}
+@keyframes flash{0%,60%,100%{opacity:.25}70%{opacity:1}}

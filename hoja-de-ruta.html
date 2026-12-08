@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoja de ruta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="docs-nav" aria-label="Documentos"><div class="scroll">
+  <a href="index.html">Inicio</a>
+  <a href="vision.html">Visión y estrategia</a>
+  <a href="requisitos-funcionales.html">Requisitos funcionales</a>
+  <a href="requisitos-no-funcionales.html">Requisitos no funcionales</a>
+  <a href="decisiones.html">Decisiones</a>
+  <a href="arquitectura.html">Arquitectura</a>
+  <a href="hoja-de-ruta.html" aria-current="page">Hoja de ruta</a>
+  <a href="ideas.html">Ideas</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="kicker">Hoja de ruta</p>
+  <h1>De a poco: cada fase termina en algo que se puede jugar</h1>
+  <p class="lead">No se pasa a la siguiente fase hasta cumplir el criterio de salida de la actual. No hay fechas todavía; se ponen cuando el equipo apruebe el plan.</p>
+</div></header>
+
+<main>
+<div class="phase">
+  <div class="when"><b>0</b>Planificación</div>
+  <div>
+    <h3>Acordar el plan base</h3>
+    <p>Revisar estos documentos con el equipo y cerrar las decisiones abiertas: vista (D-05), lenguaje (D-06), ambientación (D-10), formato de personajes (D-11) y modo inicial.</p>
+    <p class="exit"><b>Sale cuando:</b> D-05 y D-06 están decididas y la fase 1 tiene tareas asignadas.</p>
+  </div>
+</div>
+<div class="phase">
+  <div class="when"><b>1</b>Control</div>
+  <div>
+    <h3>Prototipo de control, sin red</h3>
+    <p>Un jugador en un mapa de prueba: cámara isométrica, moverse con WASD, girar hacia el mouse, disparar balas que chocan con coberturas, dianas que reciben daño. Fogonazo, sonido y temblor.</p>
+    <p class="exit"><b>Sale cuando:</b> el equipo lo juega y coincide en que disparar «se siente bien» (pilar 1). Cubre RF-06 a RF-09, RF-17 a RF-19.</p>
+  </div>
+</div>
+<div class="phase">
+  <div class="when"><b>2</b>Red</div>
+  <div>
+    <h3>Multijugador básico</h3>
+    <p>Pasar el movimiento y los disparos al servidor autoritativo con ENet; predicción del movimiento propio; vida, muerte y reaparición; bots que apuntan y disparan en la prueba automática.</p>
+    <p class="exit"><b>Sale cuando:</b> 4 personas juegan en red local sin que el control se sienta pesado, y la prueba automática pasa. Cubre RF-10, RNF-04 a RNF-07.</p>
+  </div>
+</div>
+<div class="phase">
+  <div class="when"><b>3</b>Partida</div>
+  <div>
+    <h3>Una partida completa</h3>
+    <p>Marcador, tiempo, límite de eliminaciones, pantalla de resultados, interfaz en partida y el primer mapa de verdad con coberturas.</p>
+    <p class="exit"><b>Sale cuando:</b> se juega una partida de principio a fin y se vuelve al lobby para otra. Cubre RF-04, RF-20, RF-21, RF-24.</p>
+  </div>
+</div>
+<div class="phase">
+  <div class="when"><b>4</b>Contenido</div>
+  <div>
+    <h3>Armas, objetos y personajes</h3>
+    <p>Segunda arma, recarga, esquiva, botiquines y munición; integración de los primeros personajes del equipo; modificadores de ronda si siguen pareciendo divertidos.</p>
+    <p class="exit"><b>Sale cuando:</b> hay al menos dos armas distintas y un personaje del equipo jugable. Cubre RF-11 a RF-15, RF-26.</p>
+  </div>
+</div>
+<div class="phase">
+  <div class="when"><b>5</b>Beta</div>
+  <div>
+    <h3>Beta con amigos</h3>
+    <p>Ejecutables de Linux y Windows, opciones de sonido y pantalla, guía corta para alojar partidas, y una noche de prueba con gente de fuera del equipo.</p>
+    <p class="exit"><b>Sale cuando:</b> un grupo externo juega una noche sin ayuda y recogemos sus comentarios. Cubre RF-22, RNF-01, RNF-02.</p>
+  </div>
+</div>
+</main>
+
+<footer>Shooter isométrico · documentación del proyecto · actualizada el 8 de diciembre de 2026</footer>
+</body>
+</html>

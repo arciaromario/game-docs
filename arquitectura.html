@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arquitectura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="docs-nav" aria-label="Documentos"><div class="scroll">
+  <a href="index.html">Inicio</a>
+  <a href="vision.html">Visión y estrategia</a>
+  <a href="requisitos-funcionales.html">Requisitos funcionales</a>
+  <a href="requisitos-no-funcionales.html">Requisitos no funcionales</a>
+  <a href="decisiones.html">Decisiones</a>
+  <a href="arquitectura.html" aria-current="page">Arquitectura</a>
+  <a href="hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="ideas.html">Ideas</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="kicker">Arquitectura</p>
+  <h1>Un solo proyecto que es cliente, servidor y bot de prueba</h1>
+  <p class="lead">El jugador solo envía lo que quiere hacer; el servidor decide lo que pasa y se lo cuenta a todos. Así nadie puede hacer trampa y todos ven el mismo partido.</p>
+</div></header>
+
+<main>
+<div class="fig" id="arch" role="img" aria-label="Diagrama: los clientes envían intenciones al servidor y reciben el estado del mundo"></div>
+
+<h2>Cómo fluye una partida</h2>
+<ul>
+  <li><b>Cliente</b>: lee teclado y mouse, muestra al instante tu propio movimiento y giro (predicción), envía al servidor la intención: dirección, ángulo de apuntado, disparo, recarga o esquiva.</li>
+  <li><b>Servidor</b>: a 30 Hz mueve a todos, simula las balas, aplica daño, gestiona muertes y reapariciones, y envía el estado unas 20 veces por segundo.</li>
+  <li><b>Clientes</b>: dibujan a los demás jugadores suavizando entre estados; corrigen tu posición si el servidor discrepa.</li>
+  <li>El servidor puede ser el propio juego del anfitrión (lo arranca al crear la sala) o un proceso dedicado: <code>godot --headless --path . -- --server</code>.</li>
+</ul>
+
+<h2>Qué reutilizamos del prototipo</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Pieza</th><th>Archivo</th><th>Qué pasa con ella</th></tr></thead>
+  <tbody>
+    <tr><td>Conexión, RPC, salas con código</td><td><code>scripts/net.gd</code>, <code>scripts/server/game_server.gd</code></td><td><b>Se reutiliza.</b> Cambia el transporte a ENet (D-08) y los mensajes de juego.</td></tr>
+    <tr><td>Servidor que arranca el propio juego</td><td><code>scripts/net.gd</code></td><td><b>Se reutiliza</b> tal cual.</td></tr>
+    <tr><td>Menú, lobby y resultados</td><td><code>scripts/client/ui.gd</code></td><td><b>Se reutiliza</b>; el marcador pasa a mostrar eliminaciones.</td></tr>
+    <tr><td>Sonido y director de efectos</td><td><code>scripts/client/sfx.gd</code>, <code>fx_director.gd</code></td><td><b>Se reutiliza</b> el sistema; se agregan sonidos de disparo, impacto y muerte.</td></tr>
+    <tr><td>Bots y prueba automática</td><td><code>scripts/bot.gd</code>, <code>tools/smoke_test.sh</code></td><td><b>Se adapta</b>: los bots apuntan y disparan.</td></tr>
+    <tr><td>Simulación de la sala</td><td><code>scripts/server/room.gd</code></td><td><b>Se reescribe</b>: vida, armas, balas y reaparición. La estructura (ticks, fases, envío de estado) se conserva.</td></tr>
+    <tr><td>Dibujo del mundo</td><td><code>scripts/client/world.gd</code></td><td><b>Se reemplaza</b> por una escena isométrica (3D ortográfica, si se aprueba D-05).</td></tr>
+    <tr><td>Controles</td><td><code>scripts/client/main.gd</code></td><td><b>Se amplía</b>: apuntar con el mouse, disparar, recargar.</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Organización propuesta de carpetas</h2>
+<pre><code>project.godot
+scenes/        escenas: main, mapa, jugador, bala, interfaz
+scripts/
+  net.gd       autoload: conexión y RPC
+  game_data.gd constantes compartidas (armas, tiempos)
+  server/      salas y simulación autoritativa
+  client/      cámara, entrada, dibujo, interfaz, sonido
+  bot.gd       bots de prueba
+assets/        modelos, texturas, sonidos (con su archivo de créditos)
+docs/          esta documentación
+tools/         pruebas y generadores</code></pre>
+
+<script>
+{
+  const box = document.getElementById('arch');
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight, narrow = W < 560;
+    const node = (x, y, w, h, title, sub, strong) =>
+      `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${strong ? 'var(--ink)' : 'var(--bg)'}" stroke="var(--ink)" stroke-width="2"/>` +
+      `<text x="${x + w/2}" y="${y + h/2 - 4}" text-anchor="middle" font="600 15px Inter" style="font:600 15px Inter,system-ui,sans-serif" fill="${strong ? 'var(--bg)' : 'var(--ink)'}">${title}</text>` +
+      `<text x="${x + w/2}" y="${y + h/2 + 16}" text-anchor="middle" style="font:13px Inter,system-ui,sans-serif" fill="${strong ? 'var(--bg)' : 'var(--soft)'}">${sub}</text>`;
+    const arrow = (x1, y1, x2, y2, text, color) => {
+      const ang = Math.atan2(y2 - y1, x2 - x1), a = 9;
+      const hx = x2 - Math.cos(ang - 0.4) * a, hy = y2 - Math.sin(ang - 0.4) * a;
+      const kx = x2 - Math.cos(ang + 0.4) * a, ky = y2 - Math.sin(ang + 0.4) * a;
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2"/>` +
+        `<polygon points="${x2},${y2} ${hx},${hy} ${kx},${ky}" fill="${color}"/>` +
+        (text ? `<text x="${(x1 + x2)/2}" y="${(y1 + y2)/2 - 8}" text-anchor="middle" style="font:13px Inter,system-ui,sans-serif" fill="${color}">${text}</text>` : '');
+    };
+    let s = '';
+    if (narrow) {
+      const cw = W - 32, ch = 64;
+      s += node(16, 16, cw, ch, 'Tu juego (cliente)', 'teclado + mouse, predicción', false);
+      s += node(16, H/2 - ch/2, cw, ch, 'Servidor (30 Hz)', 'movimiento, balas y vida', true);
+      s += node(16, H - 16 - ch, cw, ch, 'Juegos de tus amigos', 'dibujan el estado recibido', false);
+      s += arrow(W/2 - 30, 16 + ch, W/2 - 30, H/2 - ch/2, '', 'var(--accent)');
+      s += arrow(W/2 + 30, H/2 - ch/2, W/2 + 30, 16 + ch, '', 'var(--soft)');
+      s += arrow(W/2, H/2 + ch/2, W/2, H - 16 - ch, '', 'var(--soft)');
+    } else {
+      // clientes a la izquierda, servidor alto a la derecha; flechas horizontales con la etiqueta en el hueco
+      const cw = Math.min(240, W * 0.3), ch = 88, top = 30, bottom = H - 30 - ch;
+      const sx = W - cw - 2;
+      s += node(2, top, cw, ch, 'Tu juego (cliente)', 'teclado + mouse, predicción', false);
+      s += node(2, bottom, cw, ch, 'Juego de un amigo', 'dibuja el estado recibido', false);
+      s += node(sx, top, cw, bottom + ch - top, 'Servidor (30 Hz)', 'movimiento, balas y vida', true);
+      const x1 = 2 + cw, x2 = sx;
+      s += arrow(x1, top + 28, x2, top + 28, 'intención: mover, apuntar, disparar', 'var(--accent)');
+      s += arrow(x2, top + 62, x1, top + 62, '', 'var(--soft)');
+      s += `<text x="${(x1 + x2)/2}" y="${top + 84}" text-anchor="middle" style="font:13px Inter,system-ui,sans-serif" fill="var(--soft)">estado del mundo, 20 veces por segundo</text>`;
+      s += arrow(x2, bottom + ch/2, x1, bottom + ch/2, 'el mismo estado para todos', 'var(--soft)');
+    }
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+  };
+  const archObserver = new ResizeObserver(draw);
+  archObserver.observe(box);
+}
+</script>
+</main>
+
+<footer>Shooter isométrico · documentación del proyecto · actualizada el 8 de diciembre de 2026</footer>
+</body>
+</html>

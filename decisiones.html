@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decisiones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="docs-nav" aria-label="Documentos"><div class="scroll">
+  <a href="index.html">Inicio</a>
+  <a href="vision.html">Visión y estrategia</a>
+  <a href="requisitos-funcionales.html">Requisitos funcionales</a>
+  <a href="requisitos-no-funcionales.html">Requisitos no funcionales</a>
+  <a href="decisiones.html" aria-current="page">Decisiones</a>
+  <a href="arquitectura.html">Arquitectura</a>
+  <a href="hoja-de-ruta.html">Hoja de ruta</a>
+  <a href="ideas.html">Ideas</a>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <p class="kicker">Registro de decisiones</p>
+  <h1>Qué decidimos, por qué, y qué falta decidir</h1>
+  <p class="lead">Una entrada por decisión. Las decididas no se editan: si cambiamos de opinión, se agrega una nueva que la reemplaza y se indica en ambas.</p>
+</div></header>
+
+<main>
+<p class="legend"><span><span class="tag decidido">Decidido</span> acordado</span><span><span class="tag propuesta">Propuesta</span> recomendación pendiente de aprobar</span><span><span class="tag abierto">Abierto</span> por discutir</span></p>
+
+<h2>Decididas</h2>
+
+<article class="decision" id="d-01">
+  <header><h3>D-01 · Motor: Godot 4.7, edición .NET</h3><span class="tag decidido">Decidido</span></header>
+  <dl>
+    <dt>Fecha</dt><dd>8 de diciembre de 2026</dd>
+    <dt>Contexto</dt><dd>Se evaluaron Godot, Unity y Unreal. El juego es multijugador para PC, con un equipo pequeño.</dd>
+    <dt>Decisión</dt><dd>Godot 4.7, edición .NET (permite GDScript y C#). Instalado en <code>~/Aplicaciones</code>; requiere el SDK de .NET.</dd>
+    <dt>Consecuencias</dt><dd>Gratis y de código abierto, funciona bien en Linux. La edición .NET no exporta a web, lo que encaja con <a href="#d-02">D-02</a>.</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-02">
+  <header><h3>D-02 · Plataforma: PC de escritorio</h3><span class="tag decidido">Decidido</span></header>
+  <dl>
+    <dt>Fecha</dt><dd>8 de diciembre de 2026</dd>
+    <dt>Decisión</dt><dd>Linux y Windows como ejecutable. Sin versión web ni móvil.</dd>
+    <dt>Consecuencias</dt><dd>Podemos usar red UDP (<a href="#d-08">D-08</a>) y gráficos más exigentes que en un navegador.</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-03">
+  <header><h3>D-03 · Género: shooter isométrico con teclado y mouse</h3><span class="tag decidido">Decidido</span></header>
+  <dl>
+    <dt>Fecha</dt><dd>8 de diciembre de 2026</dd>
+    <dt>Contexto</dt><dd>El prototipo «Pánico en la Bodega» (juego de fiesta de llevar cajas) resultó interesante, pero el equipo quiere un shooter.</dd>
+    <dt>Decisión</dt><dd>Shooter con cámara isométrica. WASD para moverse, mouse para apuntar y disparar.</dd>
+    <dt>Consecuencias</dt><dd>Se reescriben la simulación y el dibujo; se reutilizan red, salas, lobby, sonido y pruebas (ver <a href="arquitectura.html">Arquitectura</a>).</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-04">
+  <header><h3>D-04 · Documentación en HTML dentro del repositorio</h3><span class="tag decidido">Decidido</span></header>
+  <dl>
+    <dt>Fecha</dt><dd>8 de diciembre de 2026</dd>
+    <dt>Decisión</dt><dd>Visión, requisitos, decisiones, arquitectura, hoja de ruta e ideas en archivos separados en <code>docs/</code>, para presentarlos al equipo.</dd>
+    <dt>Consecuencias</dt><dd>La documentación cambia junto con el código y queda en el historial de git. Godot ignora la carpeta.</dd>
+  </dl>
+</article>
+
+<h2>Propuestas y abiertas</h2>
+
+<article class="decision" id="d-05">
+  <header><h3>D-05 · Vista: 3D con cámara ortográfica o 2D isométrico con sprites</h3><span class="tag propuesta">Propuesta: 3D ortográfica</span></header>
+  <dl>
+    <dt>Contexto</dt><dd>«Isométrico» se puede lograr de dos formas en Godot. La elección decide cómo se hacen los personajes, que el equipo va a aportar.</dd>
+    <dt>3D ortográfica</dt><dd>Escena 3D con la cámara fija en ángulo isométrico y proyección ortográfica. Un modelo con animaciones sirve para todas las direcciones; luces y sombras reales; apuntar es proyectar el cursor sobre el suelo. Requiere modelos 3D (por ejemplo en Blender) y algo más de GPU.</dd>
+    <dt>2D isométrico</dt><dd>Mapa de baldosas isométricas y sprites. Estética de píxel o ilustración. Cada animación se dibuja en 8 direcciones (idle, correr, disparar y morir son unos 32 juegos de dibujos por personaje); ordenar qué se dibuja delante es más delicado.</dd>
+    <dt>Recomendación</dt><dd><b>3D ortográfica</b>: menos trabajo de arte por personaje, el apuntado es más preciso y la iluminación da ambiente (por ejemplo, el modificador de apagón). Si el equipo es de dibujo 2D, conviene la otra opción.</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-06">
+  <header><h3>D-06 · Lenguaje: GDScript o C#</h3><span class="tag abierto">Abierto</span></header>
+  <dl>
+    <dt>Contexto</dt><dd>La edición .NET permite ambos. Todo lo existente (unas 2.100 líneas: red, salas, interfaz, sonido, bots) está en GDScript.</dd>
+    <dt>GDScript</dt><dd>Reutilizamos el código tal cual, se recarga más rápido en el editor y hay más ejemplos para Godot.</dd>
+    <dt>C#</dt><dd>Tipado fuerte, herramientas de .NET y más familiar si el equipo viene de Unity o .NET. Habría que reescribir lo existente.</dd>
+    <dt>Recomendación</dt><dd>Seguir en GDScript, salvo que la mayoría del equipo programe en C#. Se puede mezclar, pero mejor no hacerlo sin motivo.</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-07">
+  <header><h3>D-07 · Servidor autoritativo que el propio juego aloja</h3><span class="tag propuesta">Propuesta</span></header>
+  <dl>
+    <dt>Contexto</dt><dd>Ya funciona en el prototipo: al crear una sala, el juego arranca un servidor sin ventana; los amigos se conectan a la IP del anfitrión.</dd>
+    <dt>Decisión propuesta</dt><dd>Mantenerlo. El servidor decide movimiento, impactos y vida; los clientes envían solo intenciones. El mismo proyecto puede ejecutarse como servidor dedicado.</dd>
+    <dt>Consecuencias</dt><dd>Difícil hacer trampa. Para jugar fuera de la misma red, el anfitrión necesitará abrir un puerto o usar un túnel; un servidor en la nube queda para más adelante.</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-08">
+  <header><h3>D-08 · Transporte de red: ENet en lugar de WebSocket</h3><span class="tag propuesta">Propuesta</span></header>
+  <dl>
+    <dt>Contexto</dt><dd>Se eligió WebSocket cuando el juego iba a ser web. WebSocket usa TCP: un paquete perdido retrasa todos los siguientes, algo que en un shooter se nota.</dd>
+    <dt>Decisión propuesta</dt><dd>Usar <code>ENetMultiplayerPeer</code> (UDP), incluido en Godot. El estado del mundo viaja por un canal no fiable; los eventos importantes (muerte, fin de ronda), por uno fiable.</dd>
+    <dt>Consecuencias</dt><dd>Cambio pequeño: solo afecta a cómo se abre la conexión en <code>net.gd</code>.</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-09">
+  <header><h3>D-09 · Disparos: proyectiles en el servidor y predicción propia</h3><span class="tag propuesta">Propuesta</span></header>
+  <dl>
+    <dt>Contexto</dt><dd>Con latencia, lo que ves en tu pantalla va unos milisegundos por detrás del servidor. Hay que decidir quién decide si una bala acertó.</dd>
+    <dt>Decisión propuesta</dt><dd>Las balas son proyectiles que simula el servidor. Tu cliente muestra al instante tu movimiento, tu giro y el fogonazo (predicción) y corrige si el servidor dice otra cosa. Sin compensación de latencia en la primera beta.</dd>
+    <dt>Alternativa</dt><dd>Disparo instantáneo (hitscan) con compensación de latencia: más preciso a distancia, pero bastante más complejo. Se revisa si las pruebas con amigos muestran que hace falta.</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-10">
+  <header><h3>D-10 · Ambientación y nombre</h3><span class="tag abierto">Abierto</span></header>
+  <dl>
+    <dt>Contexto</dt><dd>El prototipo pasaba en una bodega. El shooter puede seguir allí (estanterías como cobertura, camiones, cajas) o cambiar de mundo.</dd>
+    <dt>Opciones</dt><dd>Mantener la bodega como primer mapa; o elegir otra ambientación antes de hacer arte. Ver propuestas en <a href="ideas.html#ambientacion">Ideas</a>.</dd>
+    <dt>Por decidir</dt><dd>Ambientación, nombre provisional del proyecto y tono (serio, caricaturesco…).</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-11">
+  <header><h3>D-11 · Formato de los personajes que aporta el equipo</h3><span class="tag abierto">Abierto · depende de D-05</span></header>
+  <dl>
+    <dt>Si 3D</dt><dd>Modelos en glTF (<code>.glb</code>), con esqueleto y animaciones: reposo, correr, disparar, recibir daño y morir. Unos 3.000 a 10.000 polígonos y punto de anclaje para el arma en la mano.</dd>
+    <dt>Si 2D</dt><dd>Hojas de sprites en 8 direcciones por animación, con el mismo tamaño de cuadro y el punto de apoyo en los pies.</dd>
+    <dt>Mientras tanto</dt><dd>Figuras provisionales del color de cada jugador, con la misma interfaz que usarán los personajes reales, para que cambiarlos no toque la lógica (RNF-10).</dd>
+  </dl>
+</article>
+
+<article class="decision" id="d-12">
+  <header><h3>D-12 · Qué pasa con el prototipo «Pánico en la Bodega»</h3><span class="tag propuesta">Propuesta</span></header>
+  <dl>
+    <dt>Decisión propuesta</dt><dd>Queda en el historial de git como referencia. Al empezar la fase 1, su simulación y su dibujo se reemplazan; la beta web de <code>web-beta/</code> se elimina del repositorio (sigue en el historial).</dd>
+  </dl>
+</article>
+</main>
+
+<footer>Shooter isométrico · documentación del proyecto · actualizada el 8 de diciembre de 2026</footer>
+</body>
+</html>
